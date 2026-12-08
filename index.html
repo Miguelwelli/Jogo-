@@ -276,6 +276,7 @@
           <button data-tab="gear" class="tab-btn">ARMAMENTO</button>
           <button data-tab="op" class="tab-btn">OPERADOR</button>
           <button data-tab="net" class="tab-btn">ONLINE</button>
+          <button data-tab="gyro" class="tab-btn">GIROSCÓPIO</button>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -292,7 +293,7 @@
     <!-- Corpo -->
     <div id="lobby-body" class="pointer-events-none relative min-h-0 flex-1">
 
-      <!-- Painel lateral (ARMAMENTO / OPERADOR / ONLINE) -->
+      <!-- Painel lateral (ARMAMENTO / OPERADOR / ONLINE / GIROSCÓPIO) -->
       <div id="side-panel" class="pointer-events-auto lobby-side absolute bottom-12 left-2 top-2 hidden w-[min(280px,36vw)] overflow-y-auto rounded-2xl border-2 border-white/20 bg-[#0c1a44]/85 p-3 backdrop-blur-sm">
         <!-- ARMAMENTO -->
         <div class="tab-panel hidden" data-panel="gear">
@@ -350,6 +351,70 @@
 
           <div id="room-feedback" class="min-h-[14px] text-[10px] text-slate-400">Crie uma sala ou digite o código. Na arena, o anfitrião escolhe o modo e inicia o duelo 1 contra 1.</div>
         </div>
+
+        <!-- GIROSCÓPIO -->
+        <div class="tab-panel hidden space-y-2.5" data-panel="gyro">
+          <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+            <div>
+              <div class="text-[9px] tracking-widest text-amber-400">CONTROLE POR MOVIMENTO</div>
+              <div class="text-xs font-black tracking-wider text-white">GIROSCÓPIO</div>
+            </div>
+            <span id="gyro-status-badge" class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300">DESATIVADO</span>
+          </div>
+
+          <div>
+            <div class="mb-1 text-[9px] font-bold tracking-wider text-slate-400">MODO DE ATIVAÇÃO</div>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-gyro-mode="off" class="gyro-mode-btn rounded border border-amber-400 bg-amber-400/20 px-1.5 py-1.5 text-[9px] font-black text-amber-200">DESLIGADO</button>
+              <button type="button" data-gyro-mode="always" class="gyro-mode-btn rounded border border-white/15 bg-slate-900/70 px-1.5 py-1.5 text-[9px] font-black text-slate-300">SEMPRE</button>
+              <button type="button" data-gyro-mode="ads" class="gyro-mode-btn rounded border border-white/15 bg-slate-900/70 px-1.5 py-1.5 text-[9px] font-black text-slate-300">MIRANDO</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="text-slate-300">SENSIBILIDADE HORIZONTAL</span>
+              <span id="gyro-sens-x-val" class="text-amber-300">100%</span>
+            </div>
+            <input id="gyro-sens-x" type="range" min="10" max="250" step="5" value="100" class="w-full accent-amber-400" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] font-bold">
+              <span class="text-slate-300">SENSIBILIDADE VERTICAL</span>
+              <span id="gyro-sens-y-val" class="text-amber-300">100%</span>
+            </div>
+            <input id="gyro-sens-y" type="range" min="10" max="250" step="5" value="100" class="w-full accent-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+            <label class="flex cursor-pointer items-center justify-between rounded border border-white/15 bg-slate-900/70 px-2 py-1.5 text-[9px] font-bold text-slate-200">
+              <span>INVERTER X</span>
+              <input id="gyro-invert-x" type="checkbox" class="accent-amber-400" />
+            </label>
+            <label class="flex cursor-pointer items-center justify-between rounded border border-white/15 bg-slate-900/70 px-2 py-1.5 text-[9px] font-bold text-slate-200">
+              <span>INVERTER Y</span>
+              <input id="gyro-invert-y" type="checkbox" class="accent-amber-400" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="gyro-calibrate-btn" type="button" class="rounded border border-sky-400/60 bg-sky-500/15 px-2 py-1.5 text-[9px] font-black tracking-wider text-sky-300 transition hover:bg-sky-500/25">
+              CALIBRAR CENTRO
+            </button>
+            <button id="gyro-reset-btn" type="button" class="rounded border border-white/15 bg-slate-900/70 px-2 py-1.5 text-[9px] font-black tracking-wider text-slate-300 transition hover:text-white">
+              PADRÃO
+            </button>
+          </div>
+
+          <div class="rounded border border-white/10 bg-slate-950/70 p-2 text-[9px] text-slate-300">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-400">LEITURA DO SENSOR</span>
+              <span id="gyro-live-readout" class="font-mono text-emerald-300">0.0° / 0.0°</span>
+            </div>
+            <p id="gyro-feedback" class="mt-1 leading-snug text-slate-400">Use em celulares ou tablets para ajustar a mira inclinando o dispositivo.</p>
+          </div>
+        </div>
       </div>
 
       <div id="operator-screen" class="hidden">
@@ -361,7 +426,7 @@
           <button id="operator-right" aria-label="Girar operador para a direita">↷</button>
         </div>
         <section class="operator-panel" aria-label="Personalização do operador">
-          <div class="operator-tabs"><button id="operator-skins-tab" class="selected" type="button">SKINS</button><button id="operator-colors-tab" type="button">CORES</button></div>
+          <div class="operator-tabs"><button id="operator-skins-tab" class="selected" type="button">SKINS</button><button id="operator-colors-tab" class="selected" type="button">CORES</button></div>
           <div class="operator-content">
             <div id="skin-list" class="skin-grid"></div>
             <div id="color-list" class="color-grid hidden"></div>
@@ -1372,6 +1437,294 @@
       const joyInput = { x: 0, y: 0, active: false, id: null };
       const lookTouch = { id: null, lastX: 0, lastY: 0 };
 
+      // =========================================================
+      // SISTEMA DE GIROSCÓPIO (CONTROLE POR MOVIMENTO)
+      // =========================================================
+      const GYRO_KEY = 'nexuswz_gyro_v1';
+      const gyroConfig = {
+        mode: 'off', // 'off' | 'always' | 'ads'
+        sensX: 100,
+        sensY: 100,
+        invertX: false,
+        invertY: false
+      };
+      try {
+        const savedGyro = JSON.parse(localStorage.getItem(GYRO_KEY) || '{}');
+        if (['off', 'always', 'ads'].includes(savedGyro.mode)) gyroConfig.mode = savedGyro.mode;
+        if (Number.isFinite(savedGyro.sensX)) gyroConfig.sensX = clamp(savedGyro.sensX, 10, 250);
+        if (Number.isFinite(savedGyro.sensY)) gyroConfig.sensY = clamp(savedGyro.sensY, 10, 250);
+        gyroConfig.invertX = !!savedGyro.invertX;
+        gyroConfig.invertY = !!savedGyro.invertY;
+      } catch (e) {}
+
+      const gyroState = {
+        supported: typeof window !== 'undefined' && ('DeviceOrientationEvent' in window || 'DeviceMotionEvent' in window),
+        listening: false,
+        permissionGranted: false,
+        hasData: false,
+        lastAlpha: null,
+        lastBeta: null,
+        lastGamma: null,
+        rateYaw: 0,
+        ratePitch: 0,
+        useMotionRate: false,
+        displayAlpha: 0,
+        displayBeta: 0
+      };
+
+      function saveGyroConfig() {
+        try { localStorage.setItem(GYRO_KEY, JSON.stringify(gyroConfig)); } catch (e) {}
+      }
+
+      function setGyroFeedback(msg, isError = false) {
+        const el = document.getElementById('gyro-feedback');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `mt-1 leading-snug ${isError ? 'text-rose-400' : 'text-slate-400'}`;
+      }
+
+      function normalizeAngleDelta(deg) {
+        let d = deg;
+        while (d > 180) d -= 360;
+        while (d < -180) d += 360;
+        return d;
+      }
+
+      function getScreenAngle() {
+        if (screen.orientation && typeof screen.orientation.angle === 'number') {
+          return screen.orientation.angle;
+        }
+        return typeof window.orientation === 'number' ? window.orientation : 0;
+      }
+
+      function resetGyroReference() {
+        gyroState.lastAlpha = null;
+        gyroState.lastBeta = null;
+        gyroState.lastGamma = null;
+        gyroState.rateYaw = 0;
+        gyroState.ratePitch = 0;
+      }
+
+      function onDeviceMotionGyro(e) {
+        if (gyroConfig.mode === 'off') return;
+        const r = e.rotationRate;
+        if (!r || (r.alpha === null && r.beta === null && r.gamma === null)) return;
+        gyroState.hasData = true;
+        gyroState.useMotionRate = true;
+
+        const angle = getScreenAngle();
+        let yawRateDeg = r.alpha || 0;
+        let pitchRateDeg = r.beta || 0;
+
+        if (angle === 90) {
+          yawRateDeg = r.beta || 0;
+          pitchRateDeg = -(r.gamma || 0);
+        } else if (angle === -90 || angle === 270) {
+          yawRateDeg = -(r.beta || 0);
+          pitchRateDeg = r.gamma || 0;
+        } else if (angle === 180) {
+          yawRateDeg = -(r.alpha || 0);
+          pitchRateDeg = -(r.beta || 0);
+        }
+
+        // Deadzone leve para evitar tremor natural da mão
+        gyroState.rateYaw = Math.abs(yawRateDeg) < 0.35 ? 0 : yawRateDeg;
+        gyroState.ratePitch = Math.abs(pitchRateDeg) < 0.35 ? 0 : pitchRateDeg;
+      }
+
+      function onDeviceOrientationGyro(e) {
+        if (gyroConfig.mode === 'off') return;
+        if (e.alpha === null && e.beta === null && e.gamma === null) return;
+        gyroState.hasData = true;
+        gyroState.displayAlpha = e.alpha || 0;
+        gyroState.displayBeta = e.beta || 0;
+
+        if (gyroState.useMotionRate) return;
+
+        const alpha = e.alpha || 0;
+        const beta = e.beta || 0;
+        const gamma = e.gamma || 0;
+
+        if (gyroState.lastAlpha === null) {
+          gyroState.lastAlpha = alpha;
+          gyroState.lastBeta = beta;
+          gyroState.lastGamma = gamma;
+          return;
+        }
+
+        const dAlpha = normalizeAngleDelta(alpha - gyroState.lastAlpha);
+        const dBeta = normalizeAngleDelta(beta - gyroState.lastBeta);
+        const dGamma = normalizeAngleDelta(gamma - gyroState.lastGamma);
+        gyroState.lastAlpha = alpha;
+        gyroState.lastBeta = beta;
+        gyroState.lastGamma = gamma;
+
+        if (!gameActive || inLobby || isPaused) return;
+        if (gyroConfig.mode === 'ads' && !isADS) return;
+
+        const angle = getScreenAngle();
+        let deltaYawDeg = dAlpha;
+        let deltaPitchDeg = dBeta;
+        if (angle === 90) {
+          deltaYawDeg = dAlpha;
+          deltaPitchDeg = -dGamma;
+        } else if (angle === -90 || angle === 270) {
+          deltaYawDeg = dAlpha;
+          deltaPitchDeg = dGamma;
+        }
+
+        if (Math.abs(deltaYawDeg) > 25 || Math.abs(deltaPitchDeg) > 25) return;
+
+        const adsScale = isADS ? 0.65 : 1.0;
+        const sx = (gyroConfig.sensX / 100) * adsScale * (gyroConfig.invertX ? -1 : 1);
+        const sy = (gyroConfig.sensY / 100) * adsScale * (gyroConfig.invertY ? -1 : 1);
+
+        yaw += THREE.MathUtils.degToRad(deltaYawDeg) * sx;
+        pitch = clamp(pitch + THREE.MathUtils.degToRad(deltaPitchDeg) * sy, -1.45, 1.45);
+      }
+
+      function attachGyroListeners() {
+        if (gyroState.listening) return;
+        window.addEventListener('devicemotion', onDeviceMotionGyro);
+        window.addEventListener('deviceorientation', onDeviceOrientationGyro);
+        gyroState.listening = true;
+      }
+
+      async function enableGyroSensors() {
+        if (!gyroState.supported) {
+          setGyroFeedback('Este navegador/dispositivo não possui sensores de giroscópio.', true);
+          return false;
+        }
+        try {
+          if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            const res = await DeviceOrientationEvent.requestPermission();
+            if (res !== 'granted') {
+              setGyroFeedback('Permissão negada para acessar o giroscópio.', true);
+              return false;
+            }
+          }
+          if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+            await DeviceMotionEvent.requestPermission().catch(() => {});
+          }
+          gyroState.permissionGranted = true;
+          attachGyroListeners();
+          resetGyroReference();
+          setGyroFeedback('Giroscópio ativo! Incline o aparelho para testar a leitura.');
+          return true;
+        } catch (err) {
+          setGyroFeedback('Não foi possível ativar o giroscópio neste navegador.', true);
+          return false;
+        }
+      }
+
+      function applyGyroLook(dt) {
+        const readout = document.getElementById('gyro-live-readout');
+        if (readout && !inLobby === false) {
+          readout.textContent = `${gyroState.displayAlpha.toFixed(1)}° / ${gyroState.displayBeta.toFixed(1)}°`;
+        }
+        if (gyroConfig.mode === 'off' || !gyroState.useMotionRate) return;
+        if (!gameActive || inLobby || isPaused) return;
+        if (gyroConfig.mode === 'ads' && !isADS) return;
+
+        const adsScale = isADS ? 0.65 : 1.0;
+        const sx = (gyroConfig.sensX / 100) * adsScale * (gyroConfig.invertX ? -1 : 1);
+        const sy = (gyroConfig.sensY / 100) * adsScale * (gyroConfig.invertY ? -1 : 1);
+
+        yaw += THREE.MathUtils.degToRad(gyroState.rateYaw * dt) * sx;
+        pitch = clamp(pitch + THREE.MathUtils.degToRad(gyroState.ratePitch * dt) * sy, -1.45, 1.45);
+      }
+
+      function updateGyroUI() {
+        const badge = document.getElementById('gyro-status-badge');
+        if (badge) {
+          const labels = { off: 'DESATIVADO', always: 'SEMPRE ATIVO', ads: 'AO MIRAR' };
+          badge.textContent = labels[gyroConfig.mode] || 'DESATIVADO';
+          badge.className = gyroConfig.mode === 'off'
+            ? 'rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300'
+            : 'rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300';
+        }
+        document.querySelectorAll('.gyro-mode-btn').forEach((btn) => {
+          const active = btn.dataset.gyroMode === gyroConfig.mode;
+          btn.classList.toggle('border-amber-400', active);
+          btn.classList.toggle('bg-amber-400/20', active);
+          btn.classList.toggle('text-amber-200', active);
+          btn.classList.toggle('border-white/15', !active);
+          btn.classList.toggle('bg-slate-900/70', !active);
+          btn.classList.toggle('text-slate-300', !active);
+        });
+        document.getElementById('gyro-sens-x').value = gyroConfig.sensX;
+        document.getElementById('gyro-sens-x-val').textContent = `${gyroConfig.sensX}%`;
+        document.getElementById('gyro-sens-y').value = gyroConfig.sensY;
+        document.getElementById('gyro-sens-y-val').textContent = `${gyroConfig.sensY}%`;
+        document.getElementById('gyro-invert-x').checked = gyroConfig.invertX;
+        document.getElementById('gyro-invert-y').checked = gyroConfig.invertY;
+      }
+
+      document.querySelectorAll('.gyro-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          initAudio();
+          const mode = btn.dataset.gyroMode;
+          if (mode !== 'off') {
+            const ok = await enableGyroSensors();
+            if (!ok) {
+              gyroConfig.mode = 'off';
+              saveGyroConfig();
+              updateGyroUI();
+              return;
+            }
+          } else {
+            setGyroFeedback('Giroscópio desativado.');
+          }
+          gyroConfig.mode = mode;
+          resetGyroReference();
+          saveGyroConfig();
+          updateGyroUI();
+        });
+      });
+
+      document.getElementById('gyro-sens-x').addEventListener('input', (e) => {
+        gyroConfig.sensX = Number(e.target.value);
+        document.getElementById('gyro-sens-x-val').textContent = `${gyroConfig.sensX}%`;
+        saveGyroConfig();
+      });
+
+      document.getElementById('gyro-sens-y').addEventListener('input', (e) => {
+        gyroConfig.sensY = Number(e.target.value);
+        document.getElementById('gyro-sens-y-val').textContent = `${gyroConfig.sensY}%`;
+        saveGyroConfig();
+      });
+
+      document.getElementById('gyro-invert-x').addEventListener('change', (e) => {
+        gyroConfig.invertX = e.target.checked;
+        saveGyroConfig();
+      });
+
+      document.getElementById('gyro-invert-y').addEventListener('change', (e) => {
+        gyroConfig.invertY = e.target.checked;
+        saveGyroConfig();
+      });
+
+      document.getElementById('gyro-calibrate-btn').addEventListener('click', () => {
+        initAudio();
+        resetGyroReference();
+        pitch = 0;
+        setGyroFeedback('Centro calibrado na posição atual do dispositivo.');
+      });
+
+      document.getElementById('gyro-reset-btn').addEventListener('click', () => {
+        initAudio();
+        Object.assign(gyroConfig, { mode: 'off', sensX: 100, sensY: 100, invertX: false, invertY: false });
+        resetGyroReference();
+        saveGyroConfig();
+        updateGyroUI();
+        setGyroFeedback('Configurações do giroscópio restauradas para o padrão.');
+      });
+
+      if (gyroConfig.mode !== 'off' && gyroState.supported) {
+        attachGyroListeners();
+      }
+      updateGyroUI();
+
       let gamepadBinding = null;
       let gamepadBindingTimer = null;
       let gamepadNoticeTimer = null;
@@ -1905,6 +2258,7 @@
         pitch = 0; isSliding = false; isFiring = false; isADS = false; isGrounded = true;
         magAmmo = WEAPONS[currentWeaponKey].magSize;
         fireCooldown = 0;
+        resetGyroReference();
         resetWeaponTransforms();
         // Não interpolar a partir da posição do round anterior.
         remotePlayers.forEach(rp => {
@@ -2007,6 +2361,7 @@
 
       function enterMatch() {
         initAudio();
+        resetGyroReference();
         resetTrainingChallenge();
         document.getElementById('training-challenge').classList.toggle('hidden', currentModeKey === 'arena');
         trainingAmmo = { ar: WEAPONS.ar.magSize, smg: WEAPONS.smg.magSize };
@@ -2113,6 +2468,7 @@
 
       function resumeMatch() {
         if (inLobby) return;
+        resetGyroReference();
         isPaused = false;
         gameActive = true;
         if (trainingChallenge.active) trainingChallenge.lastTime = performance.now();
@@ -3128,7 +3484,8 @@
 
       let lastSummary = '';
       function updateLoadoutSummary() {
-        const s = `${WEAPONS[currentWeaponKey].name}  •  ${MODES[currentModeKey].title}`;
+        const gyroTag = gyroConfig.mode === 'off' ? '' : (gyroConfig.mode === 'ads' ? '  •  GIRO ADS' : '  •  GIRO');
+        const s = `${WEAPONS[currentWeaponKey].name}  •  ${MODES[currentModeKey].title}${gyroTag}`;
         if (s !== lastSummary) {
           lastSummary = s;
           byId('lobby-summary').textContent = s;
@@ -3153,6 +3510,7 @@
         const elapsed = clock.elapsedTime;
 
         pollGamepad(dt);
+        applyGyroLook(dt);
         tickTrainingChallenge();
         updateArenaBot(dt);
 
